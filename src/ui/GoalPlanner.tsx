@@ -44,8 +44,7 @@ export function GoalPlanner({
     <div className="plan-card goal">
       <h3>Plan for something</h3>
       <p className="muted">
-        Something coming up? Say how much you need and when. Money you need within a few years stays
-        in a savings account. <WhyLink id="time" />
+        Money you need within a few years stays in a savings account. <WhyLink id="time" />
       </p>
 
       <div className="goal-chips" role="radiogroup" aria-label="What are you planning for?">

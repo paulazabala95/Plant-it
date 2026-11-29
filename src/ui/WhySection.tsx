@@ -71,9 +71,6 @@ export function WhySection({ inputs }: { inputs: HerInputs }) {
             <b>{money(monthlyIncome(r.gap, inputs.country))} a month</b> through his retirement.
             Here is where that comes from:
           </p>
-          <p className="muted" style={{ fontSize: 13 }}>
-            The gardens compare your own savings. Workplace pensions are shown apart.
-          </p>
           <div className="gardens">
             <div className="card pink" style={{ padding: 14 }}>
               <p className="eyebrow">The system</p>
@@ -116,10 +113,6 @@ export function WhySection({ inputs }: { inputs: HerInputs }) {
               promotions, your garden would end {compactMoney(fairWorldGain(inputs))} bigger.
             </p>
           )}
-          <p className="muted" style={{ fontSize: 13 }}>
-            Each share is averaged over every order the differences could be added, so they add up
-            to the whole gap.
-          </p>
         </>
       )}
     </section>

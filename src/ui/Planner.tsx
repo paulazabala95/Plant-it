@@ -68,7 +68,6 @@ export function Planner({
       </div>
 
       <header className="planner-head">
-        <p className="eyebrow">Your plan</p>
         <h1>From seeing it to planting it</h1>
         <p className="lead">
           Invested, your {money(answers.monthlySavings)} a month becomes about{' '}
@@ -100,17 +99,12 @@ export function Planner({
         {step === 'numbers' && (
           <div className="stack">
             <h2>What small changes do</h2>
-            <p className="muted">Move the sliders. Every number is worked out for you.</p>
             <WhatIf inputs={inputs} retire={retire} />
           </div>
         )}
         {step === 'goals' && (
           <div className="stack">
             <h2>Anything coming up?</h2>
-            <p className="muted">
-              A home, a baby, time off: set money aside for it, apart from your retirement garden.
-              You can skip this.
-            </p>
             <GoalPlanner inputs={inputs} onAddBaby={onAddBaby} onTryBreak={onTryBreak} />
           </div>
         )}

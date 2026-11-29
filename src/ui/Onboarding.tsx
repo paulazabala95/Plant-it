@@ -159,10 +159,7 @@ export function Onboarding({
             />
             <div className="estimate">
               ≈ <b>{money(net)}</b> a month after tax and social contributions
-              <span className="muted">
-                Estimate for {COUNTRIES[a.country].inName ?? COUNTRIES[a.country].name}, single, no
-                children (OECD Taxing Wages 2025).
-              </span>
+              <span className="muted">Estimate, OECD Taxing Wages 2025</span>
             </div>
           </>
         )}

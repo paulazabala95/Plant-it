@@ -42,9 +42,6 @@ export function BabyPlanning({ country }: { country: CountryCode }) {
           recover after about {c.childPenalty.value.years} years.
         </li>
       </ul>
-      <p className="muted" style={{ fontSize: 13 }}>
-        Things to consider, not financial advice.
-      </p>
     </section>
   )
 }

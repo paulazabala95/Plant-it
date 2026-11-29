@@ -60,6 +60,8 @@ ESLint (`no-restricted-imports`) enforces the engine and theme boundaries.
 - Career break copy is reason-neutral.
 - Main screens show almost no numbers; numbers live in the assumptions panel and ending.
 - Footer always says: "Not financial advice. These are illustrative assumptions."
+- No filler captions: no labels, eyebrows or sub-lines that repeat a heading, a button or the
+  footer, or state the obvious. Only add a caption when it tells her something she couldn't guess.
 - Mobile-first; layouts must screenshot well at phone width.
 
 ## Style

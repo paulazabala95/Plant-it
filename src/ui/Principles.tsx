@@ -60,12 +60,7 @@ export function Principles() {
   return (
     <section className="principles" aria-labelledby="principles-title" ref={sectionRef}>
       <header className="pr-header">
-        <p className="eyebrow">How Plant It thinks</p>
         <h2 id="principles-title">The principles behind your plan</h2>
-        <p className="muted">
-          Every tip rests on research, from feminist economics to investing studies. Each source
-          comes with its limits.
-        </p>
       </header>
 
       {phone ? (
@@ -73,7 +68,6 @@ export function Principles() {
           {PRINCIPLE_GROUPS.map((g) => (
             <div key={g.id} className="pr-group">
               <h3 className="pr-group-title">{g.title}</h3>
-              <p className="pr-group-intro">{g.intro}</p>
               {PRINCIPLES.filter((p) => p.group === g.id).map((p) => {
                 const isOpen = open === p.id
                 return (
@@ -110,7 +104,6 @@ export function Principles() {
             {PRINCIPLE_GROUPS.map((g) => (
               <div key={g.id} className="pr-group">
                 <h3 className="pr-group-title">{g.title}</h3>
-                <p className="pr-group-intro">{g.intro}</p>
                 <ul>
                   {PRINCIPLES.filter((p) => p.group === g.id).map((p) => (
                     <li key={p.id}>

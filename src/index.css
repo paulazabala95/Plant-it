@@ -2167,13 +2167,6 @@ input[type='range'] {
   align-self: center;
   padding-left: 18px;
 }
-.welcome-trust {
-  margin: 0;
-  font-size: 13px;
-  color: var(--ink-soft);
-  text-align: center;
-  line-height: 1.5;
-}
 @media (max-width: 640px) {
   .welcome .twins {
     max-height: 17vh;
@@ -2198,9 +2191,6 @@ input[type='range'] {
   .welcome-step-n {
     width: 22px;
     height: 22px;
-    font-size: 12px;
-  }
-  .welcome-trust {
     font-size: 12px;
   }
 }

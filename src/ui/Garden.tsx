@@ -527,11 +527,6 @@ export function Garden({
           </button>
         </div>
       )}
-      {phase === 'growing' && !hint && (
-        <div className="pill">
-          Watching {Math.round(retirementAge - answers.age)} years · age {Math.floor(age)}
-        </div>
-      )}
       {phase === 'reveal' && aheadLegend}
       {phase === 'result' && (
         <div className={`headline ${scenario !== 'investing' ? 'compact' : ''}`}>
@@ -564,8 +559,7 @@ export function Garden({
           {!phone && (her.final.retirement > 0 || twin.final.retirement > 0) && (
             <p className="pension-line">
               Plus your workplace pension: <b>{compactMoney(her.final.retirement)}</b> (his:{' '}
-              {compactMoney(twin.final.retirement)}). It's invested for you either way, so it's
-              shown apart from the gardens.
+              {compactMoney(twin.final.retirement)})
             </p>
           )}
           {scenario === 'investing' && (
@@ -653,12 +647,7 @@ export function Garden({
       <div className="below">
         <section className="panel wide plan-cta">
           <div>
-            <p className="eyebrow">Ready to plant it?</p>
             <h2>Turn this into a plan</h2>
-            <p className="muted">
-              See what small changes do, plan for what's coming up, and get an action plan with
-              dates you can tick off.
-            </p>
           </div>
           <button className="btn" onClick={onPlan}>
             Make my plan →
@@ -744,11 +733,6 @@ export function Garden({
 
         <section className="panel stack wide">
           <h2>Where do these numbers come from?</h2>
-          <p className="muted">
-            Every number is from a public source: national statistics offices, Eurostat, the OECD
-            and academic studies. Each one says whether it is for {c.inName ?? c.name} or an EU
-            average.
-          </p>
           <button className="btn light" onClick={() => setShowNumbers(!showNumbers)}>
             {showNumbers ? 'Hide the numbers' : 'Show all the numbers'}
           </button>

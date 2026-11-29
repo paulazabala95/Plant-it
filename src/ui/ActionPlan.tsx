@@ -361,7 +361,6 @@ export function ActionPlan({
               Skip
             </button>
           </div>
-          <p className="muted">We use it to date your payday steps. You can change any date.</p>
         </div>
       ) : (
         <p className="ap-payday-set muted">
@@ -516,10 +515,7 @@ export function ActionPlan({
           Email me reminders
         </a>
       </div>
-      <p className="muted ap-note">
-        Your plan is saved on this device only. Pasted into Notion, it becomes a to-do list.
-        Education, not financial advice.
-      </p>
+      <p className="muted ap-note">Saved on this device only.</p>
     </section>
   )
 }

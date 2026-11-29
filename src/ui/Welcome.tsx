@@ -17,7 +17,6 @@ export function Welcome({
 }) {
   return (
     <section className="sheet-card welcome">
-      <p className="eyebrow">Plant it</p>
       <h1>Have you ever pictured your life with, and without, investing?</h1>
       <svg viewBox="-170 -350 640 380" className="twins" aria-hidden>
         <Person kind="her" hair="#3B2A2A" glasses={false} baby={false} mood="happy" />
@@ -60,11 +59,6 @@ export function Welcome({
           </button>
         )}
       </div>
-
-      <p className="welcome-trust">
-        2 minutes · 5 questions · Free, no sign-up · Your answers stay on your device · Every number
-        has a source
-      </p>
     </section>
   )
 }

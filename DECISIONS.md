@@ -137,6 +137,10 @@ or crypto.
 - A baby card is framed positively with a "Planning a baby?" panel (leave, buffer, keep investing,
   share leave, the dip is temporary), as things to consider, not advice.
 - Owner rule: propose changes and get agreement before building them.
+- Owner rule: no filler captions (see CLAUDE.md). Removed: the welcome trust line and "Plant it" label,
+  "Watching N years", repeated eyebrows ("Your plan", "How Plant It thinks", "Ready to plant it?"),
+  instruction lines that restate the control, duplicate "not financial advice" lines (the footer says
+  it), and method notes in the why section. Kept captions that tell her something new.
 - First screen (owner decision): the hook question and the twins, then See, Plan, Act (what she'll
   get), one main button "Show me the difference", "Continue my plan" when she has a plan on this
   device, and a trust line (2 minutes, 5 questions, free, no sign-up, answers stay on her device,
