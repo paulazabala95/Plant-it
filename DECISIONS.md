@@ -137,6 +137,11 @@ or crypto.
 - A baby card is framed positively with a "Planning a baby?" panel (leave, buffer, keep investing,
   share leave, the dip is temporary), as things to consider, not advice.
 - Owner rule: propose changes and get agreement before building them.
+- Planner as a dashboard (owner decision, replaces the 1-2-3 stepper): Home with four tiles (Next up
+  with progress, My garden invested vs savings account, What if +EUR 50 a month, Goals) that open their
+  tools: Action plan, What if, Goals, Learn (the principles). Desktop: a left menu with My garden and
+  Edit answers at the bottom; phones: a bottom tab bar. Goals can be saved (several, on her device),
+  each with its monthly amount and date. "Why?" links open Learn on that principle.
 - Owner rule: no filler captions (see CLAUDE.md). Removed: the welcome trust line and "Plant it" label,
   "Watching N years", repeated eyebrows ("Your plan", "How Plant It thinks", "Ready to plant it?"),
   instruction lines that restate the control, duplicate "not financial advice" lines (the footer says

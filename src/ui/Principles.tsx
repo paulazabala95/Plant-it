@@ -35,10 +35,10 @@ function Detail({ p }: { p: Principle }) {
  * "How Plant It thinks": desktop shows a list beside the selected principle; phones show one
  * accordion, one principle open at a time.
  */
-export function Principles() {
+export function Principles({ initialId }: { initialId?: string }) {
   const phone = useIsPhone()
-  const [selected, setSelected] = useState<string>(PRINCIPLES[0].id)
-  const [open, setOpen] = useState<string | null>(null)
+  const [selected, setSelected] = useState<string>(initialId ?? PRINCIPLES[0].id)
+  const [open, setOpen] = useState<string | null>(initialId ?? null)
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {

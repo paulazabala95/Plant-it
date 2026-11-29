@@ -1,18 +1,8 @@
 import { useMemo, useState } from 'react'
 import { defaultsFor, goalPlan, type HerInputs } from '../engine'
 import { compactMoney, money } from './format'
+import { GOALS, type GoalKind } from './goals'
 import { WhyLink } from './WhyLink'
-
-type GoalKind = 'home' | 'baby' | 'break' | 'studies' | 'business' | 'other'
-
-const GOALS: { kind: GoalKind; label: string; icon: string }[] = [
-  { kind: 'home', label: 'A home', icon: '🏡' },
-  { kind: 'baby', label: 'A baby', icon: '🍼' },
-  { kind: 'break', label: 'Time off', icon: '🌴' },
-  { kind: 'studies', label: 'Studies', icon: '🎓' },
-  { kind: 'business', label: 'My own business', icon: '💡' },
-  { kind: 'other', label: 'Something else', icon: '✨' },
-]
 
 /**
  * "Plan for something": she types how much she needs and when. The engine works out the monthly
@@ -23,10 +13,13 @@ export function GoalPlanner({
   inputs,
   onAddBaby,
   onTryBreak,
+  onSave,
 }: {
   inputs: HerInputs
   onAddBaby: (age: number) => void
   onTryBreak: () => void
+  /** Save this goal to her dashboard. */
+  onSave?: (goal: { kind: GoalKind; amount: number; years: number }) => void
 }) {
   const [kind, setKind] = useState<GoalKind>('home')
   const [amount, setAmount] = useState('')
@@ -137,6 +130,17 @@ export function GoalPlanner({
                 Try a career break in Life happens
               </button>
             </p>
+          )}
+          {onSave && (
+            <button
+              className="btn small"
+              onClick={() => {
+                onSave({ kind, amount: value, years })
+                setAmount('')
+              }}
+            >
+              Save this goal
+            </button>
           )}
         </div>
       )}
