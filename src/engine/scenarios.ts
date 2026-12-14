@@ -27,7 +27,7 @@ export interface HerInputs {
   events?: LifeEvent[]
   /** Italy only: does her TFR go to a pension fund? */
   italyTfrToFund?: boolean
-  /** "Her at her best" greenhouse buffer, default 10%. */
+  /** Fund example greenhouse buffer, default 10%. */
   cashBuffer?: number
 }
 
@@ -46,7 +46,9 @@ export function herProfile(inputs: HerInputs): Profile {
     retirementAge: c.retirementAge.value,
     startYear: inputs.startYear,
     annualSalary: inputs.grossSalary,
-    savingsRate: inputs.savingsRate,
+    savingsRate: Number.isFinite(inputs.savingsRate)
+      ? Math.max(0, Math.min(1, inputs.savingsRate))
+      : 0,
     tax: c.netPayTax.value,
     split: inputs.split,
     realWageGrowth: c.realWageGrowth.value,
@@ -83,7 +85,7 @@ export function typicalManSplit(region: Region): Split {
 }
 
 /**
- * Her at her best: a greenhouse buffer, the rest across the recommended options she chose
+ * Illustrative fund mix: a greenhouse buffer, the rest across the eligible funds she chose
  * (in her proportions), or the index fund if she chose none.
  */
 export function bestSplit(split: Split, buffer: number): Split {
@@ -156,7 +158,7 @@ export const notInvesting = (inputs: HerInputs): Profile => ({
   split: { ...(Object.fromEntries(GARDEN_OPTIONS.map((o) => [o, 0])) as Split), greenhouse: 1 },
 })
 
-/** Her at her best: same pay and savings rate, better mix, no trading drag. */
+/** Illustrative fund scenario. The historical function name does not imply suitability. */
 export const atHerBest = (inputs: HerInputs): Profile => ({
   ...herProfile(inputs),
   split: bestSplit(inputs.split, inputs.cashBuffer ?? DEFAULT_CASH_BUFFER),

@@ -21,19 +21,19 @@ export const PLOT_LOOKS: Record<Plot, PlotLook> = {
   greenhouse: {
     plain: 'Savings account',
     metaphor: 'Greenhouse seedlings',
-    meaning: 'Safe and sheltered, but they barely grow.',
+    meaning: 'Interest can lag behind rising prices.',
     color: '#E3EEF8',
   },
   governmentBonds: {
     plain: 'Government bonds',
     metaphor: 'A hedge',
-    meaning: 'You lend to a country. Steady and slow, grows a little each year.',
+    meaning: 'A loan to a government. Prices and interest rates can change.',
     color: '#E6F0DA',
   },
   indexFund: {
     plain: 'Index fund or ETF',
     metaphor: 'Oak trees',
-    meaning: 'Thousands of companies in one, at a low fee. Slow and steady, huge after decades.',
+    meaning: 'An oak represents a basket of holdings. Its value can rise or fall.',
     color: '#EAF3D2',
   },
   activeFund: {
@@ -46,19 +46,19 @@ export const PLOT_LOOKS: Record<Plot, PlotLook> = {
   sustainableFund: {
     plain: 'Sustainable fund',
     metaphor: 'Wildflower meadow',
-    meaning: 'Grows like the oak, with greener companies.',
+    meaning: 'The model assumes the same return as the oak. Actual holdings and returns vary.',
     color: '#FCE3EC',
   },
   singleStocks: {
     plain: 'Single stocks',
     metaphor: 'Sunflowers',
-    meaning: 'A few shoot up, most wilt. Picking winners is hard.',
+    meaning: 'Individual companies can flourish or wilt.',
     color: '#FDF1D3',
   },
   lifeInsurance: {
     plain: 'Life-insurance savings',
     metaphor: 'Vines',
-    meaning: 'Assurance-vie or unit-linked plans. Sheltered, so they climb slowly.',
+    meaning: 'Returns and protection depend on the contract.',
     color: '#EEE7F5',
   },
   crypto: {
@@ -70,7 +70,7 @@ export const PLOT_LOOKS: Record<Plot, PlotLook> = {
   pension: {
     plain: 'Workplace pension',
     metaphor: 'Fruit orchard',
-    meaning: 'Planted for you from your pay every month. You pick the fruit when you retire.',
+    meaning: 'A separate orchard for modelled workplace contributions. Eligibility varies.',
     color: '#E6F0DA',
   },
 }

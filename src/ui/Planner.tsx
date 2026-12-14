@@ -43,7 +43,7 @@ const NAV: { key: View; label: string; short: string; icon: string }[] = [
   },
   {
     key: 'actions',
-    label: 'Action plan',
+    label: 'Learning checklist',
     short: 'Plan',
     icon: 'M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11',
   },
@@ -96,7 +96,7 @@ export function Planner({
   const today = useMemo(() => new Date(), [])
 
   // The Next up tile reads the same plan the action plan edits.
-  const actions = useMemo(() => buildActions(inputs, answers.monthlySavings), [inputs, answers])
+  const actions = useMemo(() => buildActions(inputs), [inputs])
   const summary = useMemo(() => {
     if (view !== 'home') return null
     let plan = loadPlan()
@@ -135,7 +135,7 @@ export function Planner({
 
   const home = (
     <div className="dash-home">
-      <h1>Your plan</h1>
+      <h1>Your learning garden</h1>
       <div className="tiles">
         <button className={`tile tile-next ${nextLabel?.tone ?? ''}`} onClick={() => go('actions')}>
           <span className="tile-label">Next up</span>
@@ -164,17 +164,17 @@ export function Planner({
         </button>
 
         <button className="tile tile-garden" onClick={onGarden}>
-          <span className="tile-label">My garden at {retire}</span>
+          <span className="tile-label">Example at {retire}</span>
           <span className="tile-big">{compactMoney(invested)}</span>
           <span className="tile-sub">
-            invested, instead of {compactMoney(saved)} in a savings account
+            in the fund example vs {compactMoney(saved)} in a savings account
           </span>
           <span className="tile-link">See my garden →</span>
         </button>
 
         <button className="tile tile-whatif" onClick={() => go('whatif')}>
           <span className="tile-label">What if</span>
-          <span className="tile-title">{money(50)} more a month</span>
+          <span className="tile-title">{money(more.appliedMonthly)} extra initially</span>
           <span className="tile-big small">+{compactMoney(more.extra)}</span>
           <span className="tile-sub">by {retire}</span>
         </button>
@@ -221,7 +221,7 @@ export function Planner({
                     <b>{money(plan.monthly)}</b> a month in a savings account
                     {plan.shortfall > 0
                       ? `, ${money(plan.shortfall)} more than you save now`
-                      : `, ${compactMoney(plan.retirementCost)} off your garden if it comes out of your savings`}
+                      : `, ${compactMoney(plan.retirementCost)} less in the fund example if it comes out of your savings`}
                   </span>
                 </div>
                 <button
@@ -302,7 +302,7 @@ export function Planner({
         {view === 'home' && home}
         {view === 'actions' && (
           <section className="panel">
-            <ActionPlan inputs={inputs} monthly={answers.monthlySavings} />
+            <ActionPlan inputs={inputs} />
           </section>
         )}
         {view === 'whatif' && (

@@ -1,30 +1,19 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  atHerBest,
-  breakdown,
-  causePlants,
   defaultsFor,
   eventImpact,
   gardenGap,
-  herProfile,
   investedShare,
-  investingVsTwin,
-  notInvesting,
-  monthlyIncome,
   plantCounts,
   plantUnit,
   promotionAges,
   seedsBetween,
-  simulate,
-  twinProfile,
-  type Factor,
   type HerInputs,
   type LifeEvent,
   type Plot,
-  type Profile,
 } from '../engine'
-import { REAL_RETURNS } from '../data'
-import { PALETTE, lookAtAge } from '../themes'
+import { gardenScenario, type Scenario } from './gardenScenario'
+import { lookAtAge } from '../themes'
 import { Assumptions } from './Assumptions'
 import { LifeIcon, PlotIcon } from './art'
 import { BabyPlanning } from './BabyPlanning'
@@ -33,12 +22,11 @@ import { SourceNote } from './SourceNote'
 import { factorSources, type SourceLine } from './sources'
 import { WhySection } from './WhySection'
 import { World, type Side } from './World'
-import { ageLabel, compactMoney, money, pct } from './format'
+import { ageLabel, compactMoney, money, pct, signedMoney } from './format'
 import { toInputs, type Answers } from './answers'
 import { useIsPhone } from './useIsPhone'
 
-type Scenario = 'none' | 'today' | 'investing'
-type Phase = 'growing' | 'reveal' | 'result'
+type Phase = 'growing' | 'result'
 type Kind = LifeEvent['kind']
 
 const SCENARIOS: { key: Scenario; label: string; explain: string }[] = [
@@ -54,8 +42,8 @@ const SCENARIOS: { key: Scenario; label: string; explain: string }[] = [
   },
   {
     key: 'investing',
-    label: 'Investing',
-    explain: 'The same money: a 10% cash buffer, the rest in index or sustainable funds.',
+    label: 'Fund example',
+    explain: 'One hypothetical mix uses 10% savings and 90% funds. Returns can fall.',
   },
 ]
 
@@ -64,25 +52,6 @@ const CARDS: { kind: Kind; title: string; text: string }[] = [
   { kind: 'partTime', title: 'Part-time', text: 'Fewer days a week' },
   { kind: 'careerBreak', title: 'Career break', text: 'Time out, any reason' },
 ]
-
-const CAUSE_COLORS: Record<Factor, string> = {
-  childPenalty: PALETTE.sunsetPetal,
-  payGap: PALETTE.goldenPollen,
-  promotions: '#4F86B8',
-  partTime: PALETTE.dustyOrchid,
-  careerBreak: '#9B6FD0',
-  investMix: '#7E9C4E',
-  tradingDrag: '#8A6146',
-}
-const CAUSE_NAMES: Record<Factor, string> = {
-  childPenalty: 'Motherhood penalty',
-  payGap: 'Same-role pay gap',
-  promotions: 'Fewer promotions',
-  partTime: 'Part-time years',
-  careerBreak: 'Career break',
-  investMix: 'Investing less',
-  tradingDrag: 'His overtrading',
-}
 
 const describe = (e: LifeEvent) =>
   e.kind === 'child'
@@ -145,27 +114,15 @@ export function Garden({
   }
   const [showNumbers, setShowNumbers] = useState(false)
   // Phones: the reasons fold away behind "Why?" so the result card stays short.
-  const [whyOpen, setWhyOpen] = useState(false)
 
   const inputs: HerInputs = useMemo(() => toInputs(answers, events), [answers, events])
   const c = defaultsFor(answers.country)
   const retirementAge = c.retirementAge.value
 
-  const herP: Profile = useMemo(
-    () =>
-      scenario === 'none'
-        ? notInvesting(inputs)
-        : scenario === 'investing'
-          ? atHerBest(inputs)
-          : herProfile(inputs),
+  const { active, herP, twinP, her, twin, why } = useMemo(
+    () => gardenScenario(inputs, scenario),
     [inputs, scenario],
   )
-  const twinP = useMemo(() => twinProfile(inputs), [inputs])
-  const her = useMemo(() => simulate(herP), [herP])
-  const twin = useMemo(() => simulate(twinP), [twinP])
-  const why = useMemo(() => breakdown({ ...inputs, split: herP.split }), [inputs, herP])
-  const without = useMemo(() => simulate(notInvesting(inputs)), [inputs])
-  const vsTwin = useMemo(() => investingVsTwin(inputs), [inputs])
   const last = her.points.length - 1
 
   // Replay the time-lapse whenever the scenario or the life events change.
@@ -191,7 +148,7 @@ export function Garden({
   // Reset the time-lapse in the same update, so the old result never flashes.
   function changeScenario(key: Scenario) {
     setScenario(key)
-    setWhyOpen(false)
+
     replay()
   }
   // She moves between scenarios herself: nothing switches tab on its own.
@@ -211,23 +168,6 @@ export function Garden({
     ),
   ]
   const gap = gardenGap(her, twin)
-  const perMonth = monthlyIncome(Math.abs(gap), answers.country)
-
-  // Result: light up the twin's extra plants, grouped by cause.
-  const highlight: Record<number, string> = {}
-  const causes = causePlants(why.factors, 0)
-  const showWhy = phase === 'result' && scenario !== 'investing' && gap > 0
-  if (showWhy) {
-    const herN = herCounts.reduce((s, k) => s + k.plants, 0)
-    const twinN = twinCounts.reduce((s, k) => s + k.plants, 0)
-    const split = causePlants(why.factors, Math.max(0, twinN - herN))
-    Object.assign(causes, split)
-    let idx = herN
-    for (const f of Object.keys(split) as Factor[]) {
-      for (let k = 0; k < split[f]; k++) highlight[idx++] = CAUSE_COLORS[f]
-    }
-  }
-
   const child = herP.events.find(
     (e): e is Extract<LifeEvent, { kind: 'child' }> => e.kind === 'child',
   )
@@ -263,7 +203,7 @@ export function Garden({
     label: 'Your twin',
     value: compactMoney(twinNow.savings),
     promoted: playing && twinPromos.includes(Math.floor(age)),
-    highlight,
+
     seeds: playing ? seedsBetween(twin.points[prev], twinNow, unit) : 0,
   }
 
@@ -282,14 +222,14 @@ export function Garden({
       tags.push({
         at: answers.age,
         title: 'Pay gap',
-        text: `Same job, but you're paid ${pct(c.samePayGap.value, 1)} less. Fewer seeds every month, from day one.`,
+        text: `This model starts your pay ${pct(c.samePayGap.value, 1)} less. Fewer seeds every month, from day one.`,
         sources: src.payGap,
       })
-    if (f.investMix > 0)
+    if (f.investMix !== 0)
       tags.push({
         at: answers.age + 1,
         title: 'Investing',
-        text: `He invests ${pct(investedShare(twinP.split))} of his savings, like a typical man in ${c.inName ?? c.name}. You invest ${pct(investedShare(herP.split))}.`,
+        text: `He invests ${pct(investedShare(twinP.split))} of his savings, using a proxy for ${c.inName ?? c.name}. Your example invests ${pct(investedShare(herP.split))}.`,
         choice: true,
         sources: src.investMix,
       })
@@ -297,14 +237,14 @@ export function Garden({
       tags.push({
         at: child.age,
         title: 'Motherhood penalty',
-        text: `Baby at ${child.age}: your pay drops ${pct(c.childPenalty.value.drop)} for ${c.childPenalty.value.years} years. His doesn't change.`,
+        text: `Baby at ${child.age}: the model applies a pay reduction of ${pct(c.childPenalty.value.drop)} for ${c.childPenalty.value.years} years. His doesn't change.`,
         sources: src.childPenalty,
       })
     if (f.promotions > 0 && twinPromos.length)
       tags.push({
         at: twinPromos[0],
         title: 'Promotions',
-        text: `Each year he's more likely to be promoted (${pct(c.promotionRate.value.men, 1)} vs ${pct(c.promotionRate.value.women, 1)}).`,
+        text: `The model uses annual promotion rates (${pct(c.promotionRate.value.men, 1)} vs ${pct(c.promotionRate.value.women, 1)}).`,
         sources: src.promotions,
       })
     for (const e of herP.events) {
@@ -326,48 +266,19 @@ export function Garden({
   const visibleTags = phase === 'growing' && !hint ? tags.filter((t) => age >= t.at) : []
 
   const amount = money(answers.monthlySavings)
-  const investGain = gardenGap(without, her)
-  const twinLine =
-    Math.abs(gap) < 500
-      ? 'You end level with your twin.'
-      : gap > 0
-        ? `Your twin still ends ${compactMoney(gap)} ahead.`
-        : `You end ${compactMoney(-gap)} ahead of your twin.`
-  let headline: string
-  let sub: string
-  const mine = compactMoney(her.final.savings)
-  if (scenario === 'investing') {
-    headline = `Invested, your ${amount} a month becomes ${mine}, not ${compactMoney(without.final.savings)}.`
-    sub = `That's ${compactMoney(investGain)} more, about ${money(monthlyIncome(investGain, answers.country))} extra every month of your retirement. ${twinLine}`
-  } else {
-    const where = scenario === 'none' ? 'In a savings account, your' : 'Your'
-    headline = `${where} ${amount} a month becomes ${mine}.`
-    sub =
-      Math.abs(gap) < 500
-        ? 'You end level with your twin.'
-        : gap > 0
-          ? `His garden ends ${compactMoney(gap)} bigger: about ${money(perMonth)} more for him every month of his retirement. Here's why:`
-          : `Your garden ends ${compactMoney(-gap)} bigger than his.`
-    const better = gardenGap(her, simulate(atHerBest(inputs)))
-    if (scenario === 'today' && better > 500)
-      sub += ` Investing the same money would add ${compactMoney(better)}.`
-  }
-
-  // Phones: one short line under the headline.
-  const shortSub =
-    Math.abs(gap) < 500
-      ? 'You end level with your twin.'
-      : gap > 0
-        ? `His garden ends ${compactMoney(gap)} bigger.`
-        : `Your garden ends ${compactMoney(-gap)} bigger than his.`
-
+  const headline = `In this example, your garden could reach ${compactMoney(her.final.savings)}.`
+  const sub =
+    Math.abs(gap) < 0.005
+      ? 'The two gardens are level.'
+      : `Your twin’s garden is ${signedMoney(Math.abs(gap)).replace(/^\+/, '')} ${gap > 0 ? 'larger' : 'smaller'} in this model.`
   const impactText = (impact: { savings: number; pension: number }, e: LifeEvent) => (
     <>
-      At {Math.floor(retirementAge)}, your savings end <b>{compactMoney(impact.savings)}</b> smaller
-      {impact.pension >= 500 && (
+      At {ageLabel(retirementAge)}, adding this event changes modelled savings by{' '}
+      <b>{signedMoney(-impact.savings)}</b>
+      {impact.pension !== 0 && (
         <>
           {' '}
-          and your workplace pension <b>{compactMoney(impact.pension)}</b> smaller
+          and workplace pension by <b>{signedMoney(-impact.pension)}</b>
         </>
       )}
       .{e.kind === 'child' ? " His don't change." : ''}
@@ -397,77 +308,6 @@ export function Garden({
   const markers = new Set(events.map((e) => (e.kind === 'child' ? e.age : e.fromAge)))
   const thinkingOfBaby = picking === 'child' || events.some((e) => e.kind === 'child')
 
-  const whyRows = (
-    <div className="why-rows">
-      {(Object.keys(CAUSE_NAMES) as Factor[])
-        .filter((f) => why.factors[f] >= 1)
-        .sort((a, b) => why.factors[b] - why.factors[a])
-        .map((f) => (
-          <div key={f} className="legend-row">
-            <span>
-              <span className="swatch" style={{ background: CAUSE_COLORS[f] }} />
-              {CAUSE_NAMES[f]}
-            </span>
-            <b>
-              {compactMoney(why.factors[f])} ·{' '}
-              {causes[f] === 0
-                ? 'less than a plant'
-                : `${causes[f]} ${causes[f] === 1 ? 'plant' : 'plants'}`}
-            </b>
-          </div>
-        ))}
-    </div>
-  )
-
-  // Investing: why she can end ahead of a twin who never faced the gaps.
-  const twinInSavings = twinP.split.cash + twinP.split.greenhouse
-  const herInSavings = herP.split.cash + herP.split.greenhouse
-  const aheadRows: { color: string; name: string; value: string }[] = [
-    {
-      color: PALETTE.goldenPollen,
-      name: 'You put in less: you vs him',
-      value: `${compactMoney(vsTwin.herPaidIn)} vs ${compactMoney(vsTwin.twinPaidIn)}`,
-    },
-    {
-      color: PALETTE.eveningSky,
-      name: 'Kept in a savings account: him vs you',
-      value: `${pct(twinInSavings)} vs ${pct(herInSavings)}`,
-    },
-    {
-      color: PALETTE.leaflitGreen,
-      name: 'Growth a year: invested vs saved',
-      value: `${pct(REAL_RETURNS.indexFund)} vs ${pct(REAL_RETURNS.greenhouse, 1)}`,
-    },
-  ]
-  const aheadLegend = (
-    <div className="legend">
-      <h3>You end {compactMoney(-gap)} ahead. Here's why:</h3>
-      {aheadRows.map((r) => (
-        <div key={r.name} className="legend-row">
-          <span>
-            <span className="swatch" style={{ background: r.color }} />
-            {r.name}
-          </span>
-          <b>{r.value}</b>
-        </div>
-      ))}
-      {vsTwin.twinLikeHer > vsTwin.herTotal && (
-        <p className="legend-note">
-          You put in less because of the pay and promotion gaps. He keeps more in savings, like a
-          typical man in {c.inName ?? c.name}. If he invested like you, he'd end{' '}
-          {compactMoney(vsTwin.twinLikeHer - vsTwin.herTotal)} ahead of you. Investing doesn't
-          remove the gaps, it outgrows them.
-        </p>
-      )}
-      <button className="ask back" onClick={() => setPhase('result')}>
-        <span className="ask-badge" aria-hidden>
-          ←
-        </span>
-        See the result
-      </button>
-    </div>
-  )
-
   const hudTop = (
     <div className="hud-top">
       <div className="bar">
@@ -493,7 +333,7 @@ export function Garden({
         <p className="explain">{SCENARIOS.find((s) => s.key === scenario)!.explain}</p>
       )}
       {phase === 'growing' && scenario === 'investing' && (
-        <div className="banner">Now plant the same {amount} a month</div>
+        <div className="banner">Starting with {amount} a month</div>
       )}
       {phase === 'growing' && hint && (
         <div className="read-garden" role="dialog" aria-labelledby="read-garden-title">
@@ -527,29 +367,22 @@ export function Garden({
           </button>
         </div>
       )}
-      {phase === 'reveal' && aheadLegend}
+
       {phase === 'result' && (
         <div className={`headline ${scenario !== 'investing' ? 'compact' : ''}`}>
           <p className="eyebrow">
             {phone
-              ? `At ${Math.floor(retirementAge)} · ${c.name}`
-              : `At ${ageLabel(retirementAge)}, the retirement age in ${c.inName ?? c.name}`}
+              ? `At ${ageLabel(retirementAge)} · ${c.name}`
+              : `At ${ageLabel(retirementAge)}, modelled retirement in ${c.inName ?? c.name}`}
           </p>
           <h1>{headline}</h1>
-          <p>{phone && scenario !== 'investing' ? shortSub : sub}</p>
-          {showWhy && !phone && whyRows}
-          {showWhy && phone && (
-            <>
-              <button
-                className="why-toggle"
-                onClick={() => setWhyOpen(!whyOpen)}
-                aria-expanded={whyOpen}
-              >
-                Why? {whyOpen ? '▴' : '▾'}
-              </button>
-              {whyOpen && whyRows}
-            </>
-          )}
+          <p>{sub}</p>
+          <button
+            className="why-toggle"
+            onClick={() => document.getElementById('attribution')?.focus()}
+          >
+            What shaped the difference? ↓
+          </button>
           {phone && (her.final.retirement > 0 || twin.final.retirement > 0) && (
             <p className="pension-line">
               + workplace pension <b>{compactMoney(her.final.retirement)}</b> (his{' '}
@@ -564,23 +397,12 @@ export function Garden({
           )}
           {scenario === 'investing' && (
             <button className="btn small" onClick={onPlan}>
-              Make my plan →
-            </button>
-          )}
-          {scenario === 'investing' && gap < 0 && (
-            <button className="ask green" onClick={() => setPhase('reveal')}>
-              <span className="ask-badge" aria-hidden>
-                ?
-              </span>
-              Why do you end up ahead of him?
-              <span className="ask-arrow" aria-hidden>
-                →
-              </span>
+              Explore next steps →
             </button>
           )}
           {scenario !== 'investing' && (
             <button className="btn small" onClick={() => pickTab('investing')}>
-              Plant it: see it invested
+              Try a fund example
             </button>
           )}
         </div>
@@ -647,10 +469,10 @@ export function Garden({
       <div className="below">
         <section className="panel wide plan-cta">
           <div>
-            <h2>Turn this into a plan</h2>
+            <h2>Keep exploring</h2>
           </div>
           <button className="btn" onClick={onPlan}>
-            Make my plan →
+            Explore next steps →
           </button>
         </section>
 
@@ -713,7 +535,7 @@ export function Garden({
             <div key={k} className="event">
               <div>
                 <b>{describe(e)}</b>
-                <p>{impactText(eventImpact(inputs, e), e)}</p>
+                <p>{impactText(eventImpact(active, e), e)}</p>
               </div>
               <button
                 className="chip"
@@ -728,7 +550,7 @@ export function Garden({
         </section>
 
         <section className="panel">
-          <WhySection inputs={inputs} />
+          <WhySection inputs={active} r={why} />
         </section>
 
         <section className="panel stack wide">

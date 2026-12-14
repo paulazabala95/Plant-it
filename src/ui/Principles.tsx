@@ -60,7 +60,7 @@ export function Principles({ initialId }: { initialId?: string }) {
   return (
     <section className="principles" aria-labelledby="principles-title" ref={sectionRef}>
       <header className="pr-header">
-        <h2 id="principles-title">The principles behind your plan</h2>
+        <h2 id="principles-title">Ideas behind the garden</h2>
       </header>
 
       {phone ? (

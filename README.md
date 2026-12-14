@@ -2,10 +2,11 @@
 
 # 🌱 Plant It
 
-**Have you ever pictured your life with, and without, investing?**
+**How can two gardens grow differently when both start with the same savings rate?**
 
-Meet your identical twin brother. Same job, same savings, same life. The only difference: he's a man.
-Plant It grows both your savings as two gardens, side by side, all the way to retirement.
+Plant It is an educational prototype exploring structural gender wealth inequality.
+Each euro saved is a seed. Compare a garden with a hypothetical male twin’s garden
+as pay, care responsibilities and investment patterns change.
 
 [![Try it live](https://img.shields.io/badge/Try_it_live-2E4A1F?style=for-the-badge&logo=githubpages&logoColor=white)](https://paulazabala95.github.io/Plant-it/)
 [![CI](https://img.shields.io/github/actions/workflow/status/paulazabala95/Plant-it/ci.yml?branch=main&style=for-the-badge&label=CI&color=E0508A)](https://github.com/paulazabala95/Plant-it/actions)
@@ -15,68 +16,74 @@ Plant It grows both your savings as two gardens, side by side, all the way to re
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
 
-<img src="docs/screenshots/welcome-desktop.png" alt="Plant It welcome screen: a woman and her identical twin brother, each with a watering can" width="760">
+<img src="docs/screenshots/welcome-desktop.png" alt="Plant It welcome screen: a woman and her hypothetical twin brother, each with a watering can" width="760">
+
+_Earlier prototype pictured. The wording has since changed._
 
 </div>
 
 ---
 
-## 💡 The idea
+## 🌷 Try the garden
 
-Women don't invest worse, they invest **less**. Plant It makes that gap something you can see:
-every euro you save is a seed, and your garden shows what it becomes by retirement, next to your
-twin's.
+[Open the published demo](https://paulazabala95.github.io/Plant-it/). This link points to the last successful deployment. Review branches run checks only. The published version may differ from this code.
 
-> **Invest more, behave like you.** The fix is never "invest like men".
+Try fictional figures. Compare a savings account, your selected mix and a hypothetical fund mix. Add a career break and see what changes in both gardens. Open **What shaped the difference?** to see how individual effects can offset one another even if the gardens finish level.
 
-## 🌼 How it works
+The working prototype includes six country examples (Netherlands, Spain, Germany, France, Italy and Ireland), a goal explorer, learning reminders and a library of explanations. The engine also supports EU fallback assumptions. Pip is a garden character. The current app has no conversational AI.
 
-|     | Step     | What happens                                                           |
-| --- | -------- | ---------------------------------------------------------------------- |
-| 1️⃣  | **See**  | Five questions, then your savings grow as a garden next to your twin's |
-| 2️⃣  | **Plan** | Try small changes and watch what they do to the gap                    |
-| 3️⃣  | **Act**  | Get a step-by-step plan with dates                                     |
+## 🔎 How the model works
 
-<p align="center">
-  <img src="docs/screenshots/welcome-phone.png" alt="Welcome screen on a phone" width="260">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/garden-phone.png" alt="Garden results on a phone: the gap and why it happens" width="260">
-</p>
+1. **Income and care.** Both profiles start with the same age and savings rate. The model varies starting pay, expected promotion growth, leave and other work patterns. An initial monthly amount becomes a share of estimated take-home pay, so later contributions change with earnings. Zero pay adds no new seeds. The simulator starts without existing wealth.
+2. **Growth.** The [engine](src/engine/simulate.ts) compounds existing balances monthly at `(1 + annual real return)^(1/12) − 1` and adds contributions at month end. Values use today’s euros. Funded workplace pensions are shown separately. State pensions are excluded.
+3. **Comparison.** The [scenarios](src/engine/scenarios.ts) include a fixed example with 10% in savings and 90% in modelled funds. This is a comparison setting. Plant It does not assess suitability, recommend allocations or predict personal outcomes.
+4. **Attribution.** The [exact Shapley calculation](src/engine/breakdown.ts) evaluates 128 combinations of seven factors. Each contribution is the average marginal change across all 5,040 possible orders. The signed amounts sum to the twin’s final personal savings minus the selected garden’s savings, before display rounding. Positive values increase that difference and negative values offset it.
 
-## ✨ What makes it different
+Structural conditions cover starting pay, promotions, child-related earnings and leave, part-time work and career breaks. Investment and trading patterns cover the investment mix and the twin’s assumed trading costs. Access, income and care responsibilities can influence both groups. The calculation explains how this model behaves. It cannot establish empirical causality or assign individual blame.
 
-- **Every number has a source.** No invented figures: each default traces back to [`SOURCES.md`](SOURCES.md).
-- **Six countries:** 🇳🇱 NL · 🇪🇸 ES · 🇩🇪 DE · 🇫🇷 FR · 🇮🇹 IT · 🇮🇪 IE, with an EU fallback.
-- **Explains the why:** the gap is split into causes (investing less, same-role pay gap, fewer
-  promotions) with a fair, order-independent breakdown.
-- **Private:** free, no sign-up, your answers stay on your device.
-- **Mobile-first**, built to look good at phone width.
+## 🌦️ Evidence and limitations
 
-## 🧪 Run it locally
+[SOURCES.md](SOURCES.md) records empirical references and [the data modules](src/data/) hold country estimates, transferred research and design assumptions. [DECISIONS.md](DECISIONS.md) preserves the design history.
+
+- The twin combines population estimates from different studies. The binary comparison cannot represent every identity, household or experience. Pay-gap methods differ across countries. These examples cannot rank countries fairly.
+- Promotion probabilities become expected annual pay growth. Tax interpolation, leave schedules, child-related earnings changes and funded pension rules simplify individual circumstances. Some effects may overlap.
+- Returns are constant. Markets can fall and future inflation, taxes, fees and personal circumstances can change. Zero real growth for crypto is a placeholder. Applying historical US equity trading costs to crypto is an unvalidated extrapolation.
+- Results are reproducible for identical inputs, start year and model version. The interface uses the current calendar year. Independent economic review and accessibility evaluation remain outstanding.
+
+## 🔐 Privacy
+
+The React app calculates in the browser without a simulator account or a financial-data backend. It automatically stores answers (including salary and savings), life events, goals, learning progress and reminder settings in local storage when relevant. They can persist across visits on a shared device. Use fictional examples and clear site data in your browser to remove saved information. This can also clear other data on the same origin.
+
+Google Fonts receives external font requests. The [optional signup page](https://paulazabala95.github.io/Plant-it/join/) loads Tally for email collection. Signing up is separate from running the simulation. Calendar exports and copies of a checklist remain wherever you save or share them.
+
+## 🌱 Proposed fellowship work
+
+- Invite economists and people with varied experiences of care and employment to examine the assumptions and test alternative scenarios.
+- Evaluate comprehension, keyboard access, motion preferences and screen-reader support with participants.
+- Research **Ask Pip**, a proposed educational AI guide. The deterministic engine would calculate values. Pip would explain verified results and their limitations, with tests for numerical accuracy, citations, stereotyping, privacy and inappropriate financial advice. This feature has not been implemented.
+
+## 🧪 Run and check locally
+
+Use Node.js 22 (as in CI) and npm. The Vite base path is `/Plant-it/`.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-| Command             | What it does        |
-| ------------------- | ------------------- |
-| `npm test`          | Unit tests (Vitest) |
-| `npm run lint`      | ESLint              |
-| `npm run typecheck` | TypeScript          |
-| `npm run build`     | Production build    |
+In a separate terminal, run the checks.
 
-## 🗂️ How it's built
+```bash
+npm test
+npm run lint
+npm run format:check
+npm run build
+```
 
-| Layer      | Folder        | Job                                                   |
-| ---------- | ------------- | ----------------------------------------------------- |
-| **Engine** | `src/engine/` | Pure, tested functions: inputs in, timeline out       |
-| **Theme**  | `src/themes/` | Turns the numbers into plants, growth stages, seasons |
-| **UI**     | `src/ui/`     | React screens; never does money maths itself          |
-| **Data**   | `src/data/`   | Sourced country defaults                              |
+The build type-checks TypeScript and creates both the simulator and signup page in `dist/`. The [UI](src/ui/) connects the calculation engine to the [garden theme](src/themes/).
 
-Product and modelling decisions are logged in [`DECISIONS.md`](DECISIONS.md).
+## Reuse
 
----
+Licence selection is pending. No general reuse licence has been granted for the project code, Pip, brand or illustrations. Third-party materials retain their own terms.
 
-<p align="center"><sub>Not financial advice. These are illustrative assumptions.<br>Made with 🌱 by <a href="https://github.com/paulazabala95">Paula Zabala</a></sub></p>
+Made with 🌱 by [Paula Zabala](https://github.com/paulazabala95).

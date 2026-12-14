@@ -24,3 +24,13 @@ export const ageLabel = (age: number) => {
   const months = Math.round((age - whole) * 12)
   return months === 0 ? String(whole) : `${whole} years and ${months} months`
 }
+
+const eurosWithSign = new Intl.NumberFormat('en-IE', {
+  style: 'currency',
+  currency: 'EUR',
+  signDisplay: 'exceptZero',
+})
+export function signedMoney(amount: number) {
+  if (amount !== 0 && Math.abs(amount) < 0.005) return amount < 0 ? '−<€0.01' : '+<€0.01'
+  return eurosWithSign.format(amount)
+}

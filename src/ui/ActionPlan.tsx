@@ -23,14 +23,14 @@ const JOIN_URL = `${import.meta.env.BASE_URL}join/`
  */
 export function ActionPlan({
   inputs,
-  monthly,
+
   client = PUBLIC_CLIENT,
 }: {
   inputs: HerInputs
-  monthly: number
+
   client?: ClientConfig
 }) {
-  const actions = useMemo(() => buildActions(inputs, monthly, client), [inputs, monthly, client])
+  const actions = useMemo(() => buildActions(inputs, client), [inputs, client])
 
   const today = useMemo(() => new Date(), [])
   const [plan, setPlan] = useState<PlanState>(() => loadPlan() ?? newPlan(actions, today))
@@ -65,7 +65,7 @@ export function ActionPlan({
   const calendarItem = (a: Action): CalendarItem => ({
     id: a.id,
     title: `Plant It: ${a.title}`,
-    description: [a.detail, 'Your Plant It plan. Education, not financial advice.']
+    description: [a.detail, 'Your Plant It learning checklist. Education, not financial advice.']
       .filter(Boolean)
       .join('\n'),
     due: stateOf(a).due!,
@@ -84,7 +84,7 @@ export function ActionPlan({
 
   const asMarkdown = () =>
     [
-      '# My Plant It plan',
+      '# My Plant It learning checklist',
       '',
       ...actions
         .filter((a) => stateOf(a).status !== 'skip')
@@ -116,7 +116,7 @@ export function ActionPlan({
     <section className="action-plan" aria-labelledby="action-plan-title">
       <header className="ap-head">
         <div className="ap-title-row">
-          <h2 id="action-plan-title">Your action plan</h2>
+          <h2 id="action-plan-title">Your learning checklist</h2>
           <p className="ap-count">
             <b>{doneCount}</b> of {counted.length} done
           </p>
@@ -142,14 +142,14 @@ export function ActionPlan({
         ) : (
           <p className="ap-next done">
             <span className="ap-next-label">All done 🌱</span>
-            <span>Your yearly check-up will come round. Keep planting.</span>
+            <span>Revisit the examples whenever you like.</span>
           </p>
         )}
       </header>
 
       {plan.payday === undefined ? (
         <div className="ap-payday">
-          <label htmlFor="payday">What day of the month do you get paid?</label>
+          <label htmlFor="payday">Optional monthly reminder day for learning</label>
           <div className="ap-payday-row">
             <select
               id="payday"
@@ -172,7 +172,7 @@ export function ActionPlan({
         </div>
       ) : (
         <p className="ap-payday-set muted">
-          {plan.payday ? `Paid on day ${plan.payday} of the month.` : 'No payday set.'}{' '}
+          {plan.payday ? `Reminder day ${plan.payday} of the month.` : 'No reminder day set.'}{' '}
           <button
             className="inline-link"
             onClick={() => setPlan((p) => ({ ...p, payday: undefined }))}

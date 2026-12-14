@@ -1,9 +1,15 @@
 import { REAL_RETURNS } from '../data'
-import { netMonthly } from './net'
+import { netMonthly, savingsShare } from './net'
 import { atHerBest, notInvesting, type HerInputs } from './scenarios'
 import { simulate } from './simulate'
 
 const monthlyRate = (yearly: number) => (1 + yearly) ** (1 / 12) - 1
+
+/** Whole euros still available. Tolerate round-off when converting a rate back to euros. */
+export function availableMonthly(inputs: HerInputs) {
+  const net = netMonthly(inputs.grossSalary, inputs.country)
+  return Math.floor(net * (1 - atHerBest(inputs).savingsRate) + 1e-9)
+}
 
 /** Her own savings at retirement when invested, with and without a what-if change. */
 export interface WhatIf {
@@ -15,12 +21,20 @@ export interface WhatIf {
  * Investing a little more: she adds `extraMonthly` euros (at today's pay) to what she invests.
  * Like her answer, the extra is a share of net pay, so it grows with her pay.
  */
-export function investMore(inputs: HerInputs, extraMonthly: number): WhatIf & { extra: number } {
+export function investMore(
+  inputs: HerInputs,
+  extraMonthly: number,
+): WhatIf & { extra: number; appliedMonthly: number } {
   const best = atHerBest(inputs)
   const base = simulate(best).final.savings
-  const extraRate = Math.max(0, extraMonthly) / netMonthly(inputs.grossSalary, inputs.country)
-  const savings = simulate({ ...best, savingsRate: best.savingsRate + extraRate }).final.savings
-  return { savings, extra: savings - base }
+  const appliedMonthly = Math.min(
+    Number.isFinite(extraMonthly) ? Math.max(0, extraMonthly) : 0,
+    availableMonthly(inputs),
+  )
+  const extraRate = savingsShare(appliedMonthly, inputs.grossSalary, inputs.country)
+  const savings = simulate({ ...best, savingsRate: Math.min(1, best.savingsRate + extraRate) })
+    .final.savings
+  return { savings, appliedMonthly, extra: savings - base }
 }
 
 /**
@@ -60,11 +74,12 @@ export function goalPlan(inputs: HerInputs, amount: number, years: number): Goal
   const m = monthlyRate(REAL_RETURNS.greenhouse)
   const monthly = m === 0 ? amount / months : (amount * m) / ((1 + m) ** months - 1)
   const net = netMonthly(inputs.grossSalary, inputs.country)
-  const currentMonthly = inputs.savingsRate * net
+  const best = atHerBest(inputs)
+  const currentMonthly = best.savingsRate * net
   const fromPlan = Math.min(monthly, currentMonthly)
   const retirementCost = simulate({
-    ...atHerBest(inputs),
-    savingsRate: fromPlan / net,
+    ...best,
+    savingsRate: net > 0 ? fromPlan / net : 0,
     saveUntilMonth: months,
   }).final.savings
   return {

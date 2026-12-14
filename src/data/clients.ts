@@ -19,6 +19,6 @@ export const PUBLIC_CLIENT: ClientConfig = {
   id: 'public',
   whereToStart: {
     title: 'Where to start',
-    text: 'Compare at least three places: your own bank, an online broker and a robo-adviser. Check the yearly cost, whether they offer a monthly savings plan in index funds or ETFs, and that they are regulated in your country.',
+    text: 'Annual fees reduce the amount left to grow. The examples hold market growth constant to explore that difference.',
   },
 }

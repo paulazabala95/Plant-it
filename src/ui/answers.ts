@@ -1,5 +1,11 @@
 import type { CountryCode, GardenOption } from '../data'
-import { savingsShare, splitFromWeights, type HerInputs, type LifeEvent } from '../engine'
+import {
+  netMonthly,
+  savingsShare,
+  splitFromWeights,
+  type HerInputs,
+  type LifeEvent,
+} from '../engine'
 
 export interface Answers {
   age: number
@@ -19,19 +25,40 @@ export const DEFAULT_ANSWERS: Answers = {
   weights: { cash: 6, indexFund: 4 },
 }
 
-/** Her answers and life events as engine inputs (shared by the garden and the planner). */
-export const toInputs = (answers: Answers, events: LifeEvent[]): HerInputs => ({
-  age: answers.age,
-  country: answers.country,
-  grossSalary: answers.grossSalary,
-  savingsRate: savingsShare(answers.monthlySavings, answers.grossSalary, answers.country),
-  split: splitFromWeights(answers.weights),
-  startYear: new Date().getFullYear(),
-  events,
-  italyTfrToFund: answers.italyTfrToFund,
-})
+// Both form submissions and earlier saved sessions use whole euros.
+const wholeEuros = (value: number) => (Number.isSafeInteger(value) && value >= 0 ? value : 0)
+export function validatedAnswers(a: Answers): Answers {
+  const grossSalary = Math.min(150_000, wholeEuros(a.grossSalary))
+  const monthlySavings = Math.min(
+    wholeEuros(a.monthlySavings),
+    Math.floor(netMonthly(grossSalary, a.country)),
+  )
+  return { ...a, grossSalary, monthlySavings }
+}
 
-/** What is kept on her device between visits. Nothing leaves the browser. */
+// Accept whole euros and correctly grouped thousands. Never turn -5 or 1.50 into 5 or 150.
+export function parseEuros(raw: string) {
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw.trim())) return null
+  const n = Number(raw.replace(/,/g, ''))
+  return Number.isSafeInteger(n) ? n : null
+}
+
+/** Her answers and life events as engine inputs (shared by the garden and the planner). */
+export const toInputs = (raw: Answers, events: LifeEvent[]): HerInputs => {
+  const answers = validatedAnswers(raw)
+  return {
+    age: answers.age,
+    country: answers.country,
+    grossSalary: answers.grossSalary,
+    savingsRate: savingsShare(answers.monthlySavings, answers.grossSalary, answers.country),
+    split: splitFromWeights(answers.weights),
+    startYear: new Date().getFullYear(),
+    events,
+    italyTfrToFund: answers.italyTfrToFund,
+  }
+}
+
+/** Simulation answers saved locally between visits. */
 export interface Session {
   answers: Answers
   events: LifeEvent[]
@@ -44,7 +71,9 @@ const SESSION_KEY = 'plant-it-session-v1'
 export function loadSession(): Session | null {
   try {
     const raw = localStorage.getItem(SESSION_KEY)
-    return raw ? (JSON.parse(raw) as Session) : null
+    if (!raw) return null
+    const session = JSON.parse(raw) as Session
+    return { ...session, answers: validatedAnswers(session.answers) }
   } catch {
     return null
   }

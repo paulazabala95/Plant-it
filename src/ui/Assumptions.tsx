@@ -39,7 +39,7 @@ export function Assumptions({
   const pension =
     italyTfrToFund && c.optionalPensionFund ? c.optionalPensionFund : c.investedPension
   const rows: Row[] = [
-    fromSourced('Same-role pay gap', c.samePayGap, (v) => pct(v, 1)),
+    fromSourced('Starting pay gap estimate', c.samePayGap, (v) => pct(v, 1)),
     fromSourced(
       'Promotions a year',
       c.promotionRate,
@@ -92,7 +92,7 @@ export function Assumptions({
       source: ASSUMPTION_SOURCES.pensionReturn,
     },
     {
-      label: 'Your best: cash buffer',
+      label: 'Fund example only · savings share',
       value: pct(DEFAULT_CASH_BUFFER),
       source: ASSUMPTION_SOURCES.cashBuffer,
     },
