@@ -1,3 +1,9 @@
+/*
+ * SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
 // Living-world art. Plants are drawn side-on with their base at (0, 0); `s` scales them.
 import type { Plot } from '../engine'
 import { PALETTE } from '../themes'

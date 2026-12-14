@@ -1,3 +1,9 @@
+/*
+ * SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
 // The action plan's data: the steps, their saved state and a summary. Shared by the
 // action plan and the dashboard's "Next up" tile. Dates and wording only, no money maths.
 import { PUBLIC_CLIENT, REGULATORS, type ClientConfig } from '../data'
