@@ -2,6 +2,14 @@
 
 Product and modelling decisions agreed with the project owner. Read before changing behaviour.
 
+## December 2026 · Educational prototype
+
+The following log records earlier decisions. This update supersedes earlier product instructions.
+The planner offers optional learning reminders. The fixed fund example is hypothetical, with no suitability assessment.
+A signed seven-factor breakdown explains modelled differences, including offsets. The group labelled
+“Investment and trading patterns” includes the twin’s assumed trading costs. Neither group assigns blame.
+Ask Pip remains a proposal. See the README for current scope and limitations.
+
 ## Scope
 
 - Countries: NL, ES, DE, FR, IT, IE. Missing country data falls back to an EU figure, flagged in

@@ -38,13 +38,13 @@ export const REAL_RETURNS: Record<GardenOption, number> = {
   lifeInsurance: 0.006,
 }
 
-/** Extra yearly trading cost of the twin (Barber & Odean 2001: 2.65 pp men vs 1.72 pp women). */
+/** Extra yearly trading cost of the twin (Barber & Odean 2001: 0.078 pp monthly × 12 ≈ 0.94 pp annually). */
 export const TWIN_TRADING_DRAG = 0.0094
 
 /** Net real return on funded pensions (OECD Pensions at a Glance 2025, base case). */
 export const PENSION_REAL_RETURN = 0.025
 
-/** "Her at her best" keeps this share of savings in the greenhouse as a buffer (editable). */
+/** "Her at her best" keeps this share of savings in the greenhouse as an illustrative buffer. */
 export const DEFAULT_CASH_BUFFER = 0.1
 
 /** One-line sources for the assumptions panel (full entries in SOURCES.md). */
@@ -61,9 +61,10 @@ export const ASSUMPTION_SOURCES = {
   singleStocks: 'Bessembinder (2018): the typical stock returns about as much as T-bills',
   crypto: 'No reliable long-run estimate exists',
   lifeInsurance: 'ACPR: French euro funds paid 2.63% in 2025, net of fees, minus 2% inflation',
-  tradingDrag: 'Barber & Odean (2001), Boys Will Be Boys: men 2.65 pp vs women 1.72 pp a year',
+  tradingDrag:
+    'Barber & Odean (2001), Boys Will Be Boys: 0.078 pp monthly difference, rounded to 0.94 pp annually. Applying US stock data to crypto is an assumption',
   pensionReturn: 'OECD Pensions at a Glance 2025: funded pensions, base case',
-  cashBuffer: 'Plant It default, editable',
+  cashBuffer: 'Fixed illustration, not a recommended allocation',
   passiveShare:
     'ESMA 2025 costs and performance report: passive funds and ETFs were 41% of equity funds (4Q24)',
   fundCosts:

@@ -20,12 +20,14 @@ export function taxRateAt(points: TaxPoint[], annualGross: number): number {
 
 /** Estimated net pay per month for a gross yearly salary in a country. */
 export const netMonthly = (annualGross: number, region: Region): number =>
-  (annualGross * (1 - taxRateAt(defaultsFor(region).netPayTax.value, annualGross))) / 12
+  !Number.isFinite(annualGross) || annualGross <= 0
+    ? 0
+    : (annualGross * (1 - taxRateAt(defaultsFor(region).netPayTax.value, annualGross))) / 12
 
 /** A monthly amount put aside as a share of estimated net pay (0 to 1). */
 export function savingsShare(monthly: number, annualGross: number, region: Region): number {
   const net = netMonthly(annualGross, region)
-  return net <= 0 ? 0 : Math.min(1, Math.max(0, monthly / net))
+  return !Number.isFinite(monthly) || net <= 0 ? 0 : Math.min(1, Math.max(0, monthly / net))
 }
 
 /** A monthly amount split across the garden options. */

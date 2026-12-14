@@ -1,3 +1,4 @@
+import { parseEuros } from './answers'
 import { useMemo, useState } from 'react'
 import { defaultsFor, goalPlan, type HerInputs } from '../engine'
 import { compactMoney, money } from './format'
@@ -25,7 +26,7 @@ export function GoalPlanner({
   const [amount, setAmount] = useState('')
   const [years, setYears] = useState(3)
   const c = defaultsFor(inputs.country)
-  const value = Number(amount.replace(/[^\d]/g, '')) || 0
+  const value = parseEuros(amount) ?? 0
   const plan = useMemo(
     () => (value > 0 ? goalPlan(inputs, value, years) : null),
     [inputs, value, years],
@@ -37,7 +38,7 @@ export function GoalPlanner({
     <div className="plan-card goal">
       <h3>Plan for something</h3>
       <p className="muted">
-        Money you need within a few years stays in a savings account. <WhyLink id="time" />
+        This example uses a savings account for short-term goals. <WhyLink id="time" />
       </p>
 
       <div className="goal-chips" role="radiogroup" aria-label="What are you planning for?">
@@ -89,35 +90,30 @@ export function GoalPlanner({
 
       {!plan ? (
         <p className="goal-result muted">
-          Type an amount to see what to set aside each month for {goal.label.toLowerCase()}.
+          Enter a positive amount in whole euros to explore {goal.label.toLowerCase()}.
         </p>
       ) : (
         <div className="goal-result">
           <p className="goal-big">
-            Set aside about <b>{money(plan.monthly)}</b> a month for {years}{' '}
+            This example assumes <b>{money(plan.monthly)}</b> a month for {years}{' '}
             {years === 1 ? 'year' : 'years'}.
           </p>
           {plan.shortfall > 0 ? (
             <p className="bad">
               That's {money(plan.shortfall)} more than the {money(plan.currentMonthly)} you save
-              now. Try more time or a smaller amount, or save more.
+              now. Try a different timeline or amount.
             </p>
           ) : (
             <p>
               If it comes out of your {money(plan.currentMonthly)} a month, your retirement garden
-              ends about <b>{compactMoney(plan.retirementCost)}</b> smaller. Saving it on top keeps
-              your garden on track.
+              could be about <b>{compactMoney(plan.retirementCost)}</b> smaller. This comparison
+              uses the illustrative fund mix and a share of changing pay.
             </p>
           )}
-          {kind === 'home' && (
-            <p className="muted">
-              How much of the price you need up front differs by country and bank: ask your bank
-              before you settle on an amount.
-            </p>
-          )}
+          {kind === 'home' && <p className="muted">Upfront costs vary by country and lender.</p>}
           {kind === 'baby' && (
             <p className="goal-action">
-              In {c.inName ?? c.name} you get {c.maternityLeave.value.weeks} weeks of paid leave.{' '}
+              The {c.name} example uses {c.maternityLeave.value.weeks} weeks of paid leave.{' '}
               <button className="inline-link" onClick={() => onAddBaby(atAge)}>
                 Add a baby at {atAge} to your garden
               </button>
@@ -125,7 +121,7 @@ export function GoalPlanner({
           )}
           {kind === 'break' && (
             <p className="goal-action">
-              A break also pauses your pension.{' '}
+              In this model a break pauses new pension contributions.{' '}
               <button className="inline-link" onClick={onTryBreak}>
                 Try a career break in Life happens
               </button>

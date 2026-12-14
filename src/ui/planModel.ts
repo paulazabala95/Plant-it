@@ -1,14 +1,8 @@
 // The action plan's data: the steps, their saved state and a summary. Shared by the
 // action plan and the dashboard's "Next up" tile. Dates and wording only, no money maths.
-import {
-  DEFAULT_CASH_BUFFER,
-  FUND_COSTS,
-  PUBLIC_CLIENT,
-  REGULATORS,
-  type ClientConfig,
-} from '../data'
-import { amountsBySplit, atHerBest, defaultsFor, pensionRate, type HerInputs } from '../engine'
-import { money, pct } from './format'
+import { PUBLIC_CLIENT, REGULATORS, type ClientConfig } from '../data'
+import { defaultsFor, type HerInputs } from '../engine'
+
 import { addDays, addYears, daysBetween, fromISO, nextPayday, toISO } from './planDates'
 
 export type Timing = 'done' | 'week' | 'twoWeeks' | 'payday' | 'year' | 'someday'
@@ -75,98 +69,55 @@ export function suggestedDue(timing: Timing, created: Date, payday: number | nul
   }
 }
 
-/** Her steps, worded with her own numbers and country. */
-export function buildActions(
-  inputs: HerInputs,
-  monthly: number,
-  client: ClientConfig = PUBLIC_CLIENT,
-): Action[] {
+/** Educational questions. Dates are optional learning reminders. */
+export function buildActions(inputs: HerInputs, client: ClientConfig = PUBLIC_CLIENT): Action[] {
   const c = defaultsFor(inputs.country)
   const regulator = REGULATORS[inputs.country]
-  const amounts = amountsBySplit(monthly, atHerBest(inputs).split)
-  const buffer = amounts.cash + amounts.greenhouse
-  const invest = monthly - buffer
-  const pensionNow = pensionRate(
-    inputs.italyTfrToFund && c.optionalPensionFund
-      ? c.optionalPensionFund.value
-      : c.investedPension.value,
-    inputs.startYear,
-  )
-
   return [
-    { id: 'seen', title: 'See what not investing costs you', timing: 'done' },
-    ...(monthly > 0
-      ? [
-          {
-            id: 'saving',
-            title: `Save every month (you put aside ${money(monthly)})`,
-            timing: 'done' as const,
-          },
-        ]
-      : []),
+    { id: 'seen', title: 'Explore two gardens side by side', timing: 'done' },
     {
       id: 'pension',
-      title:
-        pensionNow > 0
-          ? 'Ask how your workplace pension is invested, and whether you can add to it'
-          : 'Ask your employer whether they offer a workplace pension',
-      detail:
-        pensionNow > 0
-          ? `About ${pct(pensionNow, 1)} of your pay already goes in (${c.inName ?? c.name}).`
-          : undefined,
-      why: 'automate',
+      title: 'How does a workplace pension differ from personal savings?',
+      detail: `The ${c.name} example models funded pensions separately. Eligibility varies.`,
       timing: 'week',
     },
     {
       id: 'compare',
-      title: 'Compare three places to invest: your bank, an online broker and a robo-adviser',
+      title: 'How can fees change an example?',
       detail: client.whereToStart.text,
       why: 'low-costs',
       timing: 'week',
     },
     {
       id: 'regulated',
-      title: `Check the one you pick is authorised by ${regulator.name}`,
-      link: { label: regulator.url.replace('https://', ''), url: regulator.url },
+      title: `What does ${regulator.name} oversee?`,
+      link: { label: regulator.name, url: regulator.url },
       why: 'education',
       timing: 'week',
     },
-    {
-      id: 'fund',
-      title: 'Choose a broad, low-cost index fund or ETF',
-      detail: `Index funds and ETFs cost about ${pct(FUND_COSTS.indexFund, 2)} a year in 2024, against ${pct(FUND_COSTS.activeFund, 2)} for active funds.`,
-      why: 'spread',
-      timing: 'twoWeeks',
-    },
+    { id: 'fund', title: 'What does diversification mean?', why: 'spread', timing: 'twoWeeks' },
     {
       id: 'buffer',
-      title: `Keep a buffer: about ${money(buffer)} a month stays in a savings account`,
-      detail: `That's ${pct(DEFAULT_CASH_BUFFER)} of what you save, for surprises.`,
+      title: 'How does access to savings affect a household?',
       why: 'buffer',
       timing: 'payday',
     },
     {
       id: 'plan',
-      title: `Set up your ${money(invest)} monthly plan on payday`,
+      title: 'Compare two hypothetical contribution amounts',
       why: 'automate',
       timing: 'payday',
     },
     {
       id: 'review',
-      title: 'Yearly check-up: raise your plan when your pay rises',
-      why: 'start-early',
+      title: 'Revisit how changing pay affects the garden',
       timing: 'year',
       yearly: true,
     },
-    {
-      id: 'baby',
-      title: `Planning a baby? Know your leave (${c.maternityLeave.value.weeks} weeks) and build a buffer first`,
-      why: 'time',
-      timing: 'someday',
-    },
+    { id: 'baby', title: 'Explore parental leave in the model', why: 'time', timing: 'someday' },
     {
       id: 'keep-planting',
-      title: 'Going part-time or taking a break? Keep planting, even a little',
+      title: 'What changes during a career break?',
       why: 'care-is-work',
       timing: 'someday',
     },

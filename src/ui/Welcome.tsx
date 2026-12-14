@@ -3,7 +3,7 @@ import { Person } from './art'
 const STEPS = [
   { n: 1, title: 'See', text: 'your savings grow as a garden' },
   { n: 2, title: 'Plan', text: 'what small changes do' },
-  { n: 3, title: 'Act', text: 'steps with dates' },
+  { n: 3, title: 'Learn', text: 'with a checklist at your own pace' },
 ]
 
 /** The first screen: the hook, what she'll get (See, Plan, Act) and one main action. */
@@ -25,8 +25,8 @@ export function Welcome({
         </g>
       </svg>
       <p className="lead">
-        Meet your <b>identical twin brother</b>. Same job, same savings, same life. The only
-        difference: he's a man.
+        Meet your <b>imaginary twin brother</b>. You both save the same share of pay. Explore how
+        different pay, care and investment patterns could shape two gardens.
       </p>
 
       <p className="welcome-garden">
@@ -50,9 +50,12 @@ export function Welcome({
         <button className="btn" onClick={onStart}>
           Show me the difference
         </button>
+        <p className="muted">
+          Try fictional figures. This browser remembers your answers and goals on this device.
+        </p>
         {onContinue && (
           <button className="ask back" onClick={onContinue}>
-            Continue my plan
+            Continue learning
             <span className="ask-arrow" aria-hidden>
               →
             </span>

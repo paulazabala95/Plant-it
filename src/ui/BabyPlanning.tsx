@@ -13,33 +13,29 @@ export function BabyPlanning({ country }: { country: CountryCode }) {
       <h3 className="display m">Your garden can keep growing.</h3>
       <ul className="tips">
         <li>
-          <b>Know your leave.</b> In {c.inName ?? c.name} you get {leave.weeks} weeks of paid
-          maternity leave at{' '}
+          <b>Leave example.</b> The {c.name} model uses {leave.weeks} weeks of paid maternity leave
+          at{' '}
           {leave.paymentRate >= 1
             ? 'full pay (up to a cap)'
             : `about ${pct(leave.paymentRate)} of your pay`}
           .
         </li>
         <li>
-          <b>Save a buffer before the baby arrives,</b> so you don't have to dig up what you've
-          planted.
+          <b>Care takes time.</b> A pause in contributions can change the garden. Existing seeds can
+          still gain or lose value.
         </li>
         <li>
-          <b>Keep planting, even a little.</b> A small amount invested during leave and the years
-          after still grows for decades.
-        </li>
-        <li>
-          <b>Share the leave.</b> Your partner can take {partner.weeks} weeks of paid leave
+          <b>Partner leave.</b> The example assumes {partner.weeks} weeks of paid leave
           {partner.paymentRate === undefined
             ? ''
             : partner.paymentRate >= 1
               ? ' at full pay'
               : ` at about ${pct(partner.paymentRate)} of pay`}
-          . The more it's shared, the smaller the dip.
+          . Actual eligibility varies.
         </li>
         <li>
-          <b>The dip doesn't last forever.</b> Studies in {c.inName ?? c.name} see mothers' pay
-          recover after about {c.childPenalty.value.years} years.
+          The model ends the earnings adjustment after {c.childPenalty.value.years} years.
+          Individual experiences vary.
         </li>
       </ul>
     </section>

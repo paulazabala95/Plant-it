@@ -3,7 +3,7 @@ import { COUNTRIES, GARDEN_OPTIONS, type CountryCode } from '../data'
 import { amountsBySplit, netMonthly, savingsShare, splitFromWeights } from '../engine'
 import { OPTION_LOOKS } from '../themes'
 import { PlotIcon } from './art'
-import type { Answers } from './answers'
+import { parseEuros, validatedAnswers, type Answers } from './answers'
 import { money, pct } from './format'
 
 type Step = 'age' | 'country' | 'italy' | 'salary' | 'savings' | 'split'
@@ -34,6 +34,8 @@ export function Onboarding({
   onBack: () => void
 }) {
   const [a, setA] = useState(initial)
+  const [salary, setSalary] = useState(String(initial.grossSalary))
+  const [savings, setSavings] = useState(String(initial.monthlySavings))
   const [i, setI] = useState(0)
   const steps: Step[] = [
     'age',
@@ -45,8 +47,12 @@ export function Onboarding({
   ]
   const step = steps[i]
   const set = (patch: Partial<Answers>) => setA({ ...a, ...patch })
-  const next = () => (i === steps.length - 1 ? onDone(a) : setI(i + 1))
-  const canNext = step !== 'italy' || a.italyTfrToFund !== undefined
+  const next = () => (i === steps.length - 1 ? onDone(validatedAnswers(a)) : setI(i + 1))
+  const valid = validatedAnswers(a)
+  const canNext =
+    (step !== 'italy' || a.italyTfrToFund !== undefined) &&
+    (step !== 'salary' || valid.grossSalary === parseEuros(salary)) &&
+    (step !== 'savings' || valid.monthlySavings === parseEuros(savings))
   const split = splitFromWeights(a.weights)
   const net = netMonthly(a.grossSalary, a.country)
   const share = savingsShare(a.monthlySavings, a.grossSalary, a.country)
@@ -141,22 +147,27 @@ export function Onboarding({
               €
               <input
                 inputMode="numeric"
-                value={a.grossSalary.toLocaleString('en-IE')}
-                onChange={(e) =>
-                  set({ grossSalary: Number(e.target.value.replace(/\D/g, '')) || 0 })
-                }
+                value={salary}
+                onChange={(e) => {
+                  setSalary(e.target.value)
+                  set({ grossSalary: parseEuros(e.target.value) ?? 0 })
+                }}
                 aria-label="Gross yearly salary in euros"
               />
             </label>
             <input
               type="range"
-              min={15_000}
+              min={0}
               max={150_000}
-              step={1000}
+              step={1}
               value={a.grossSalary}
-              onChange={(e) => set({ grossSalary: Number(e.target.value) })}
+              onChange={(e) => {
+                setSalary(e.target.value)
+                set({ grossSalary: Number(e.target.value) })
+              }}
               aria-label="Gross yearly salary"
             />
+            {!canNext && <p role="alert">Enter whole euros from €0 to €150,000.</p>}
             <div className="estimate">
               ≈ <b>{money(net)}</b> a month after tax and social contributions
               <span className="muted">Estimate, OECD Taxing Wages 2025</span>
@@ -168,30 +179,46 @@ export function Onboarding({
           <>
             <h1 className="display l">How much of your net pay do you put aside each month?</h1>
             <p>
-              Your net pay is about <b>{money(net)}</b> a month.
+              Your net pay is about <b>{money(net)}</b> a month. Zero is welcome here.
             </p>
             <label className="money-input">
               €
               <input
                 inputMode="numeric"
-                value={a.monthlySavings.toLocaleString('en-IE')}
-                onChange={(e) =>
-                  set({ monthlySavings: Number(e.target.value.replace(/\D/g, '')) || 0 })
-                }
+                value={savings}
+                onChange={(e) => {
+                  setSavings(e.target.value)
+                  set({ monthlySavings: parseEuros(e.target.value) ?? 0 })
+                }}
                 aria-label="Euros put aside each month"
               />
             </label>
             <input
               type="range"
               min={0}
-              max={Math.max(10, Math.round(net / 10) * 10)}
-              step={10}
-              value={Math.min(a.monthlySavings, Math.round(net / 10) * 10)}
-              onChange={(e) => set({ monthlySavings: Number(e.target.value) })}
+              max={Math.floor(net)}
+              step={1}
+              value={valid.monthlySavings}
+              onChange={(e) => {
+                setSavings(e.target.value)
+                set({ monthlySavings: Number(e.target.value) })
+              }}
               aria-label="Euros put aside each month"
             />
             <p className="estimate">
-              = <b>{pct(share)}</b> of your net pay
+              {!canNext ? (
+                <span role="alert">
+                  Enter up to {money(Math.floor(net))} in whole euros. Only income from pay is
+                  modelled.
+                </span>
+              ) : net === 0 ? (
+                'With no pay, the model adds no new seeds.'
+              ) : (
+                <>
+                  The model keeps this share of estimated take-home pay ({pct(share, 1)}) as
+                  earnings change.
+                </>
+              )}
             </p>
           </>
         )}

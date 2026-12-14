@@ -36,8 +36,8 @@ export const PRINCIPLE_GROUPS: { id: PrincipleGroup; title: string; intro: strin
   },
   {
     id: 'how',
-    title: 'How to grow your money',
-    intro: 'What the research says works, for anyone who invests.',
+    title: 'How savings can grow',
+    intro: 'Research and assumptions behind the examples.',
   },
 ]
 
@@ -75,7 +75,7 @@ export const PRINCIPLES: Principle[] = [
     title: 'The gap comes from how work is built',
     idea: 'Most of the pay gap opens after the first child, in jobs that reward long and unpredictable hours.',
     inPlantIt:
-      "The motherhood penalty and fewer promotions are counted as the system, not your choices. Your twin's pay doesn't change when a baby arrives.",
+      "The model groups the child-related earnings adjustment and promotion rates under structural conditions. Your twin's pay doesn't change when a baby arrives.",
     evidence: [
       {
         kind: 'Book',
@@ -99,7 +99,7 @@ export const PRINCIPLES: Principle[] = [
     id: 'wealth-not-pay',
     group: 'why',
     title: 'Count wealth, not just pay',
-    idea: 'Small gaps in pay become big gaps in wealth, because wealth compounds for decades.',
+    idea: 'Small differences in pay can accumulate over decades.',
     inPlantIt:
       'Your garden shows what your savings become at retirement, not your salary, so you see the gap where it ends up.',
     evidence: [
@@ -127,7 +127,7 @@ export const PRINCIPLES: Principle[] = [
     title: "What isn't measured isn't fixed",
     idea: 'Data often treats men as the default, so gaps that affect women stay hidden.',
     inPlantIt:
-      'Every number has a source and says whether it is for your country or an EU average. Your twin separates what the system costs you from your own choices.',
+      'The comparison uses national estimates, research from other populations and illustrative defaults. These have different limits.',
     evidence: [
       {
         kind: 'Book',
@@ -144,8 +144,7 @@ export const PRINCIPLES: Principle[] = [
     group: 'why',
     title: 'Fix the system, not the woman',
     idea: "You don't need more confidence. You need fair pay, shared care and good information.",
-    inPlantIt:
-      'Plant It never tells you to be more confident or to invest like a man. It shows how much of the gap is the system, and what a fair world would add.',
+    inPlantIt: 'The two gardens illustrate how structural conditions can change outcomes.',
     evidence: [
       {
         kind: 'Book',
@@ -162,10 +161,10 @@ export const PRINCIPLES: Principle[] = [
   {
     id: 'invest-more',
     group: 'how',
-    title: 'Invest more, behave like you',
-    idea: "Women don't invest worse. They invest less. The fix is investing more, not copying how men invest.",
+    title: 'Participation and access',
+    idea: 'Financial security, care and access can shape who invests.',
     inPlantIt:
-      'Your twin is a typical man in your country. When you invest your usual way, with low costs and little trading, you can end ahead of him.',
+      'The comparison twin uses a hypothetical investment mix. Individual experiences vary.',
     evidence: [
       {
         kind: 'Study',
@@ -188,10 +187,9 @@ export const PRINCIPLES: Principle[] = [
   {
     id: 'learn-investing',
     group: 'how',
-    title: 'Learn investing, not budgeting',
-    idea: "Women already manage everyday money well. The gap is in knowing how investing works, and that's learnable.",
-    inPlantIt:
-      'Plant It explains how investing grows money instead of lecturing you about spending.',
+    title: 'Learning about investment',
+    idea: 'Access to financial information varies. The garden makes the assumptions visible.',
+    inPlantIt: 'Plant It explores how investments can gain or lose value.',
     evidence: [
       {
         kind: 'Study',
@@ -215,9 +213,9 @@ export const PRINCIPLES: Principle[] = [
   {
     id: 'buffer',
     group: 'how',
-    title: 'Buffer first',
-    idea: "Keep some savings within easy reach before you invest, so a surprise doesn't force you to sell.",
-    inPlantIt: 'In the Investing scenario, 10% of what you save stays in a savings account.',
+    title: 'Accessible savings',
+    idea: 'Savings that are easy to reach can help with unexpected costs.',
+    inPlantIt: 'The fund example uses a fixed savings share for comparison only.',
     evidence: [
       {
         kind: 'Study',
@@ -232,7 +230,7 @@ export const PRINCIPLES: Principle[] = [
   {
     id: 'give-it-a-job',
     group: 'how',
-    title: 'Give your money a job',
+    title: 'Different goals',
     idea: 'Money set aside for something specific is easier to keep, and to keep apart from your retirement.',
     inPlantIt:
       '"Plan for something" lets you put money aside for a home, a baby or time off, separately from your garden.',
@@ -250,10 +248,10 @@ export const PRINCIPLES: Principle[] = [
   {
     id: 'time',
     group: 'how',
-    title: 'Match your money to its time',
-    idea: 'Money you need within a few years stays safe. Money for decades from now can be invested.',
+    title: 'Time and risk',
+    idea: 'A fall in value can matter more when a goal is close.',
     inPlantIt:
-      'Your retirement garden is invested for decades. Short-term goals, like a deposit or a baby buffer, stay in a savings account.',
+      'Short-term examples use savings accounts. The garden also illustrates riskier assets.',
     evidence: [
       {
         kind: 'Data',
@@ -268,10 +266,9 @@ export const PRINCIPLES: Principle[] = [
   {
     id: 'start-early',
     group: 'how',
-    title: 'Start early',
+    title: 'Time and compounding',
     idea: 'Growth earns growth. The earlier money is planted, the longer it compounds.',
-    inPlantIt:
-      'The "I wait before I start" slider shows what waiting costs, worked out month by month.',
+    inPlantIt: 'The delay slider compares different starting dates.',
     evidence: [
       {
         kind: 'Data',
@@ -286,7 +283,7 @@ export const PRINCIPLES: Principle[] = [
   {
     id: 'low-costs',
     group: 'how',
-    title: 'Keep costs low',
+    title: 'How fees accumulate',
     idea: 'Fees come out every year, so small differences grow large over decades.',
     inPlantIt:
       'Index funds and ETFs are modelled with their real 2024 costs, and active funds with theirs.',
@@ -312,10 +309,10 @@ export const PRINCIPLES: Principle[] = [
   {
     id: 'spread',
     group: 'how',
-    title: 'Spread widely',
-    idea: "A broad fund holds thousands of companies, so you don't need to pick the winners.",
+    title: 'Diversification',
+    idea: 'A fund can spread exposure across companies. Losses are still possible.',
     inPlantIt:
-      'Single stocks grow as sunflowers: a few shoot up, most wilt. They are never part of the Investing scenario.',
+      'Single stocks grow as sunflowers: a few shoot up, most wilt. They are never part of the fund example.',
     evidence: [
       {
         kind: 'Study',
@@ -330,7 +327,7 @@ export const PRINCIPLES: Principle[] = [
   {
     id: 'trade-less',
     group: 'how',
-    title: 'Trade less',
+    title: 'Trading costs',
     idea: 'Buying and selling often costs money and usually lowers returns.',
     inPlantIt: "Your twin's garden carries the cost of overtrading on single stocks and crypto.",
     evidence: [
@@ -347,9 +344,9 @@ export const PRINCIPLES: Principle[] = [
   {
     id: 'automate',
     group: 'how',
-    title: 'Make it automatic',
-    idea: 'A plan that runs on payday beats willpower.',
-    inPlantIt: 'Your checklist asks you to set up a monthly plan and a yearly check-up.',
+    title: 'Regular contributions',
+    idea: 'Automatic enrolment can change participation.',
+    inPlantIt: 'The model uses a share of take-home pay each month.',
     evidence: [
       {
         kind: 'Study',
