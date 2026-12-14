@@ -1,3 +1,9 @@
+/*
+ * SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
 import { GARDEN_OPTIONS, OVERTRADED_OPTIONS, type GardenOption, type PensionStep } from '../data'
 import { taxRateAt } from './net'
 import type { LifeEvent, Profile, Split, Timeline, YearPoint } from './types'

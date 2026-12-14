@@ -1,3 +1,9 @@
+/*
+ * SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
 // Who Plant It is shown for. The garden and the engine are the same for everyone;
 // only this block changes per client (public site, an employer, later a bank or pension fund).
 

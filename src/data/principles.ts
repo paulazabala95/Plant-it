@@ -1,3 +1,9 @@
+/*
+ * SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
 // The principles Plant It's educational guidance rests on, each with the evidence behind it.
 // Two groups: why the gap exists (feminist economics) and how to grow your money (finance research).
 // Full references in SOURCES.md ("Principles"). Text only: no money maths here.

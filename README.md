@@ -4,7 +4,7 @@
 
 **How can two gardens grow differently when both start with the same savings rate?**
 
-Plant It is an educational prototype exploring structural gender wealth inequality.
+Plant It is a public-interest, open-source educational prototype exploring structural gender wealth inequality.
 Each euro saved is a seed. Compare a garden with a hypothetical male twin’s garden
 as pay, care responsibilities and investment patterns change.
 
@@ -82,8 +82,13 @@ npm run build
 
 The build type-checks TypeScript and creates both the simulator and signup page in `dist/`. The [UI](src/ui/) connects the calculation engine to the [garden theme](src/themes/).
 
-## Reuse
+## Open technology and reuse
 
-Licence selection is pending. No general reuse licence has been granted for the project code, Pip, brand or illustrations. Third-party materials retain their own terms.
+We welcome educators, researchers and community groups who want to inspect the calculations, translate the experience, challenge an assumption or adapt the garden. To suggest a model change, share a reproducible example using fictional inputs and a source where available. Independent economic validation and regulatory compliance have not been established.
+
+- **[MPL 2.0](LICENSE)** covers the complete application software, including the simulation, Shapley calculation, garden interface, visualisation, animation and interaction code.
+- **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** covers original educational writing and rights Paula Zabala can grant in the garden illustrations and Pip. The project uses AI assistance. No exclusive copyright is claimed in purely generated material.
+- **Brand rights** remain separate for the Plant It name, official logo and identifiers. The garden metaphor and educational experience are open to adaptation.
+- **Third-party materials** retain their own terms. See the [asset register and credit example](docs/LICENSING.md), [dependency review](docs/DEPENDENCIES.md) and [distribution notices](public/NOTICE.txt).
 
 Made with 🌱 by [Paula Zabala](https://github.com/paulazabala95).
